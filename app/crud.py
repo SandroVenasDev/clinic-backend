@@ -78,16 +78,13 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
         return db_obj
 
     def update(self, db: Session, db_obj: User, obj_in: UserUpdate) -> User:
-        # Usa model_dump(exclude_unset=True) para Pydantic V2
+        
         obj_data = obj_in.model_dump(exclude_unset=True)
         
         if obj_data.get("password"):
             obj_data["hashed_password"] = get_password_hash(obj_data["password"])
             del obj_data["password"] 
             
-        # Usa o método update genérico (ModelType é User)
-        # Atenção: Passamos o dicionário atualizado para UserUpdate para garantir
-        # a compatibilidade com a assinatura do super().update()
         return super().update(db, db_obj, UserUpdate(**obj_data))
 
 

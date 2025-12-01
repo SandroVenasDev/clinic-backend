@@ -1,414 +1,763 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Clinic Admin - Painel</title>
-  <style>
-    :root{--bg:#0f1724;--card:#0b1220;--accent:#4f46e5;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial; background:linear-gradient(180deg,#071024 0%, #07172a 100%);color:#e6eef8}
-    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.04)}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
-    .layout{display:grid;grid-template-columns:260px 1fr;height:calc(100vh - 72px)}
-    nav{padding:18px;border-right:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
-    .nav-list{display:flex;flex-direction:column;gap:8px}
-    .nav-item{padding:10px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
-    .nav-item.active{background:var(--glass);color:#fff}
-    main{padding:20px;overflow:auto}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
-    h1,h2{margin:0 0 12px 0}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-    input,select,textarea{width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#e6eef8}
-    button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:14px}
-    .muted{color:var(--muted)}
-    .top-actions{display:flex;gap:8px;align-items:center}
-    .hide{display:none}
-    /* responsive */
-    @media (max-width:900px){.layout{grid-template-columns:1fr}nav{order:2;border-right:0;border-top:1px solid rgba(255,255,255,0.03)}.grid{grid-template-columns:1fr}}
-  </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clinic Admin - Painel</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #4f46e5;
+            --muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+            background: linear-gradient(180deg, #071024 0%, #07172a 100%);
+            color: #e6eef8
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            height: calc(100vh - 72px)
+        }
+
+        nav {
+            padding: 18px;
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent)
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .nav-item {
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        .nav-item.active {
+            background: var(--glass);
+            color: #fff
+        }
+
+        main {
+            padding: 20px;
+            overflow: auto
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+        }
+
+        h1,
+        h2 {
+            margin: 0 0 12px 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #e6eef8
+        }
+
+        button {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--accent);
+            color: #fff;
+            cursor: pointer
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 14px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .hide {
+            display: none
+        }
+
+        .action-icon {
+            cursor: pointer;
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .action-edit {
+            color: #06b6d4;
+        }
+
+        .action-delete {
+            color: #f87171;
+        }
+
+        /* responsive */
+        @media (max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            nav {
+                order: 2;
+                border-right: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.03)
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="logo">CL</div>
-      <div>
-        <div style="font-weight:700">Clinic Admin</div>
-        <div style="font-size:13px;color:var(--muted)">Painel de administração</div>
-      </div>
-    </div>
-    <div id="header-actions" class="top-actions">
-      <div id="user-email" class="muted"></div>
-      <button id="btn-logout" class="btn-ghost">Logout</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <nav>
-      <div class="nav-list">
-        <div class="nav-item active" data-view="dashboard">Dashboard</div>
-        <div class="nav-item" data-view="users">Usuários</div>
-        <div class="nav-item" data-view="patients">Pacientes</div>
-        <div class="nav-item" data-view="procedures">Procedimentos</div>
-        <div class="nav-item" data-view="attendances">Atendimentos</div>
-      </div>
-    </nav>
-
-    <main>
-      <section id="view-login" class="card">
-        <h1>Entrar</h1>
-        <div style="max-width:520px">
-          <label for="login-email">E-mail</label>
-          <input id="login-email" placeholder="admin@example.com" />
-          <label for="login-password">Senha</label>
-          <input id="login-password" type="password" placeholder="*******" />
-          <div style="margin-top:12px;display:flex;gap:8px">
-            <button id="btn-login">Entrar</button>
-            <button id="btn-fill-sample" class="btn-ghost">Preencher conta de teste</button>
-          </div>
-          <div id="login-msg" style="margin-top:10px;color:#fca5a5"></div>
-        </div>
-      </section>
-
-      <section id="view-dashboard" class="card hide">
-        <h1>Visão Geral</h1>
-        <div class="grid">
-          <div class="card">
-            <h2>Contagens</h2>
-            <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <div class="card" style="padding:12px;min-width:140px"><div class="muted">Usuários</div><div id="stat-users" style="font-size:22px;font-weight:700">—</div></div>
-              <div class="card" style="padding:12px;min-width:140px"><div class="muted">Pacientes</div><div id="stat-patients" style="font-size:22px;font-weight:700">—</div></div>
-              <div class="card" style="padding:12px;min-width:140px"><div class="muted">Procedimentos</div><div id="stat-procedures" style="font-size:22px;font-weight:700">—</div></div>
-              <div class="card" style="padding:12px;min-width:140px"><div class="muted">Atendimentos</div><div id="stat-attendances" style="font-size:22px;font-weight:700">—</div></div>
+    <header>
+        <div class="brand">
+            <div class="logo">CL</div>
+            <div>
+                <div style="font-weight:700">Clinic Admin</div>
+                <div style="font-size:13px;color:var(--muted)">Painel de administração</div>
             </div>
-          </div>
-
-          <div class="card">
-            <h2>Últimos atendimentos</h2>
-            <table>
-              <thead><tr><th>ID</th><th>Paciente</th><th>Médico (User)</th><th>Valor</th></tr></thead>
-              <tbody id="latest-attendances"><tr><td colspan="4" class="muted">—</td></tr></tbody>
-            </table>
-          </div>
         </div>
-      </section>
-
-      <section id="view-users" class="card hide">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h1>Usuários</h1>
-          <button id="btn-new-user">Novo usuário</button>
+        <div id="header-actions" class="top-actions">
+            <div id="user-email" class="muted"></div>
+            <button id="btn-logout" class="btn-ghost">Logout</button>
         </div>
-        <div id="users-area" style="margin-top:16px"></div>
-      </section>
+    </header>
 
-      <section id="view-patients" class="card hide">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h1>Pacientes</h1>
-          <button id="btn-new-patient">Novo paciente</button>
-        </div>
-        <div id="patients-area" style="margin-top:16px"></div>
-      </section>
+    <div class="layout">
+        <nav>
+            <div class="nav-list">
+                <div class="nav-item active" data-view="dashboard">Dashboard</div>
+                <div class="nav-item" data-view="users">Usuários</div>
+                <div class="nav-item" data-view="patients">Pacientes</div>
+                <div class="nav-item" data-view="procedures">Procedimentos</div>
+                <div class="nav-item" data-view="attendances">Atendimentos</div>
+            </div>
+        </nav>
 
-      <section id="view-procedures" class="card hide">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h1>Procedimentos</h1>
-          <button id="btn-new-procedure">Novo procedimento</button>
-        </div>
-        <div id="procedures-area" style="margin-top:16px"></div>
-      </section>
+        <main>
+            <section id="view-login" class="card">
+                <h1>Entrar</h1>
+                <div style="max-width:520px">
+                    <label for="login-email">E-mail</label>
+                    <input id="login-email" placeholder="admin@example.com" />
+                    <label for="login-password">Senha</label>
+                    <input id="login-password" type="password" placeholder="*******" />
+                    <div style="margin-top:12px;display:flex;gap:8px">
+                        <button id="btn-login">Entrar</button>
+                        <button id="btn-fill-sample" class="btn-ghost">Preencher conta de teste</button>
+                    </div>
+                    <div id="login-msg" style="margin-top:10px;color:#fca5a5"></div>
+                </div>
+            </section>
 
-      <section id="view-attendances" class="card hide">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h1>Atendimentos</h1>
-          <button id="btn-new-attendance">Registrar atendimento</button>
-        </div>
-        <div id="attendances-area" style="margin-top:16px"></div>
-      </section>
+            <section id="view-dashboard" class="card hide">
+                <h1>Visão Geral</h1>
+                <div class="grid">
+                    <div class="card">
+                        <h2>Contagens</h2>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap">
+                            <div class="card" style="padding:12px;min-width:140px">
+                                <div class="muted">Usuários</div>
+                                <div id="stat-users" style="font-size:22px;font-weight:700">—</div>
+                            </div>
+                            <div class="card" style="padding:12px;min-width:140px">
+                                <div class="muted">Pacientes</div>
+                                <div id="stat-patients" style="font-size:22px;font-weight:700">—</div>
+                            </div>
+                            <div class="card" style="padding:12px;min-width:140px">
+                                <div class="muted">Procedimentos</div>
+                                <div id="stat-procedures" style="font-size:22px;font-weight:700">—</div>
+                            </div>
+                            <div class="card" style="padding:12px;min-width:140px">
+                                <div class="muted">Atendimentos</div>
+                                <div id="stat-attendances" style="font-size:22px;font-weight:700">—</div>
+                            </div>
+                        </div>
+                    </div>
 
-    </main>
-  </div>
+                    <div class="card">
+                        <h2>Últimos atendimentos</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Paciente</th>
+                                    <th>Médico (User)</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="latest-attendances">
+                                <tr>
+                                    <td colspan="4" class="muted">—</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
 
-  <div id="modals" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:50;backdrop-filter:blur(4px)">
-    <div id="modal-box" style="width:100%;max-width:600px;background:var(--card);border-radius:12px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.1)"></div>
-  </div>
+            <section id="view-users" class="card hide">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <h1>Usuários</h1>
+                    <button id="btn-new-user">Novo usuário</button>
+                </div>
+                <div id="users-area" style="margin-top:16px"></div>
+            </section>
 
-  <script>
-    const API_BASE = '' 
+            <section id="view-patients" class="card hide">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <h1>Pacientes</h1>
+                    <button id="btn-new-patient">Novo paciente</button>
+                </div>
+                <div id="patients-area" style="margin-top:16px"></div>
+            </section>
 
-    // --- Helpers ---
-    function el(q) { return document.querySelector(q) }
-    function els(q) { return document.querySelectorAll(q) }
-    function authHeaders() {
-      const t = localStorage.getItem('clinic_token');
-      return t ? { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' }
-    }
-    function escapeHtml(text) {
-        if (!text) return "";
-        return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-    }
+            <section id="view-procedures" class="card hide">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <h1>Procedimentos</h1>
+                    <button id="btn-new-procedure">Novo procedimento</button>
+                </div>
+                <div id="procedures-area" style="margin-top:16px"></div>
+            </section>
 
-    // --- Navigation ---
-    els('.nav-item').forEach(it => it.addEventListener('click', () => {
-      els('.nav-item').forEach(i => i.classList.remove('active'));
-      it.classList.add('active');
-      showView(it.dataset.view);
-    }));
+            <section id="view-attendances" class="card hide">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <h1>Atendimentos</h1>
+                    <button id="btn-new-attendance">Registrar atendimento</button>
+                </div>
+                <div id="attendances-area" style="margin-top:16px"></div>
+            </section>
 
-    function showView(name) {
-      ['login', 'dashboard', 'users', 'patients', 'procedures', 'attendances'].forEach(v => el('#view-' + v).classList.add('hide'));
-      el('#view-' + name).classList.remove('hide');
-      if (name === 'dashboard') loadDashboard();
-      if (name === 'users') loadUsers();
-      if (name === 'patients') loadPatients();
-      if (name === 'procedures') loadProcedures();
-      if (name === 'attendances') loadAttendances();
-    }
+        </main>
+    </div>
 
-    // --- Auth ---
-    el('#btn-fill-sample').addEventListener('click', () => { el('#login-email').value = 'admin@example.com'; el('#login-password').value = '123456'; });
-    el('#btn-login').addEventListener('click', login);
-    el('#btn-logout').addEventListener('click', logout);
+    <div id="modals" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:50;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px)">
+        <div id="modal-box" style="width:100%;max-width:600px;background:var(--card);border-radius:12px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.1)"></div>
+    </div>
 
-    function updateAuthUI() {
-      const user = JSON.parse(localStorage.getItem('clinic_user') || 'null');
-      el('#user-email').textContent = user ? user.email : '';
-      el('#btn-logout').style.display = user ? 'inline-block' : 'none';
-      if (!user) showView('login');
-    }
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000'
 
-    function logout() {
-        localStorage.removeItem('clinic_token');
-        localStorage.removeItem('clinic_user');
-        updateAuthUI();
-    }
+        // --- Helpers ---
+        function el(q) {
+            return document.querySelector(q)
+        }
 
-    async function login() {
-      const email = el('#login-email').value.trim();
-      const password = el('#login-password').value;
-      try {
-        // Form data for OAuth2
-        const body = new URLSearchParams();
-        body.append('username', email);
-        body.append('password', password);
+        function els(q) {
+            return document.querySelectorAll(q)
+        }
 
-        const res = await fetch(API_BASE + '/auth/login', { method: 'POST', body });
-        if (!res.ok) { el('#login-msg').textContent = 'Falha no login. Verifique as credenciais.'; return; }
-        
-        const data = await res.json();
-        localStorage.setItem('clinic_token', data.access_token);
-        
-        const payload = JSON.parse(atob(data.access_token.split('.')[1]));
-        localStorage.setItem('clinic_user', JSON.stringify({ email: payload.sub }));
-        
-        el('#login-msg').textContent = '';
-        updateAuthUI();
-        showView('dashboard');
-      } catch (err) { console.error(err); el('#login-msg').textContent = 'Erro de conexão'; }
-    }
+        function authHeaders() {
+            const t = localStorage.getItem('clinic_token');
+            return t ? {
+                'Authorization': 'Bearer ' + t,
+                'Content-Type': 'application/json'
+            } : {
+                'Content-Type': 'application/json'
+            }
+        }
 
-    // --- Dashboard ---
-    async function loadDashboard() {
-      try {
-        const [u, p, pr, a] = await Promise.all([
-          fetch(API_BASE + '/users', { headers: authHeaders() }).then(r => r.ok ? r.json() : []),
-          fetch(API_BASE + '/patients', { headers: authHeaders() }).then(r => r.ok ? r.json() : []),
-          fetch(API_BASE + '/procedures', { headers: authHeaders() }).then(r => r.ok ? r.json() : []),
-          fetch(API_BASE + '/attendances', { headers: authHeaders() }).then(r => r.ok ? r.json() : [])
-        ]);
-        el('#stat-users').textContent = u.length;
-        el('#stat-patients').textContent = p.length;
-        el('#stat-procedures').textContent = pr.length;
-        el('#stat-attendances').textContent = a.length;
+        function escapeHtml(text) {
+            if (!text) return "";
+            return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#033;");
+        }
 
-        const tb = el('#latest-attendances'); tb.innerHTML = '';
-        a.slice(0, 5).forEach(it => {
-          tb.innerHTML += `<tr><td>${it.id}</td><td>${it.patient_id}</td><td>${it.user_id}</td><td>R$ ${it.total_value.toFixed(2)}</td></tr>`;
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            // Converte YYYY-MM-DD para DD/MM/AAAA
+            const [year, month, day] = dateString.split('-');
+            if (day && month && year) {
+                return `${day}/${month}/${year}`;
+            }
+            return dateString;
+        }
+
+        function reverseFormatDate(dateString) {
+            if (!dateString) return '';
+            // Converte DD/MM/AAAA para YYYY-MM-DD
+            const parts = dateString.split('/');
+            if (parts.length === 3) {
+                return `${parts[2]}-${parts[1]}-${parts[0]}`;
+            }
+            return dateString; // Se já estiver em YYYY-MM-DD
+        }
+
+
+        // --- Navigation ---
+        els('.nav-item').forEach(it => it.addEventListener('click', () => {
+            els('.nav-item').forEach(i => i.classList.remove('active'));
+            it.classList.add('active');
+            showView(it.dataset.view);
+        }));
+
+        function showView(name) {
+            ['login', 'dashboard', 'users', 'patients', 'procedures', 'attendances'].forEach(v => el('#view-' + v).classList.add('hide'));
+            el('#view-' + name).classList.remove('hide');
+            if (name === 'dashboard') loadDashboard();
+            if (name === 'users') loadUsers();
+            if (name === 'patients') loadPatients();
+            if (name === 'procedures') loadProcedures();
+            if (name === 'attendances') loadAttendances();
+        }
+
+        // --- Auth ---
+        el('#btn-fill-sample').addEventListener('click', () => {
+            el('#login-email').value = 'admin@clinic.com';
+            el('#login-password').value = 'admin123';
         });
-      } catch (e) { console.error(e); }
-    }
+        el('#btn-login').addEventListener('click', login);
+        el('#btn-logout').addEventListener('click', logout);
 
-    // --- Users ---
-    el('#btn-new-user').addEventListener('click', () => openModal(renderUserForm()));
-    async function loadUsers() {
-      const res = await fetch(API_BASE + '/users', { headers: authHeaders() });
-      if (!res.ok) return;
-      const items = await res.json();
-      let html = `<table><thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th></tr></thead><tbody>`;
-      items.forEach(u => {
-        html += `<tr><td>${u.id}</td><td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.email)}</td><td>${u.type}</td>
-        <td><button onclick="deleteUser(${u.id})" class="btn-ghost" style="color:#f87171">Excluir</button></td></tr>`;
-      });
-      html += '</tbody></table>';
-      el('#users-area').innerHTML = html;
-    }
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('clinic_user') || 'null');
+            el('#user-email').textContent = user ? user.email : '';
+            el('#btn-logout').style.display = user ? 'inline-block' : 'none';
+            if (!user) showView('login');
+        }
 
-    window.deleteUser = async (id) => {
-        if(!confirm('Remover usuário?')) return;
-        await fetch(API_BASE + '/users/' + id, { method: 'DELETE', headers: authHeaders() });
-        loadUsers();
-    };
+        function logout() {
+            localStorage.removeItem('clinic_token');
+            localStorage.removeItem('clinic_user');
+            updateAuthUI();
+        }
 
-    function renderUserForm() {
-      return `<h2>Novo Usuário</h2>
-      <div class="grid">
-        <div><label>Email</label><input id="u-email" type="email"></div>
-        <div><label>Nome</label><input id="u-name"></div>
-        <div><label>Senha</label><input id="u-pass" type="password"></div>
-        <div><label>Tipo</label><select id="u-type"><option value="default">Padrão</option><option value="admin">Admin</option></select></div>
-      </div>
-      <div style="margin-top:16px;display:flex;gap:8px"><button id="save-user">Salvar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
-    }
+        async function login() {
+            const email = el('#login-email').value.trim();
+            const password = el('#login-password').value;
+            try {
+                // Form data for OAuth2
+                const body = new URLSearchParams();
+                body.append('username', email);
+                body.append('password', password);
 
-    // --- Patients ---
-    el('#btn-new-patient').addEventListener('click', () => openModal(renderPatientForm()));
-    async function loadPatients() {
-      const res = await fetch(API_BASE + '/patients', { headers: authHeaders() });
-      if (!res.ok) return;
-      const items = await res.json();
-      let html = `<table><thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Email</th><th>Ações</th></tr></thead><tbody>`;
-      items.forEach(p => {
-        html += `<tr><td>${p.id}</td><td>${escapeHtml(p.name)}</td><td>${p.cpf}</td><td>${p.email}</td>
-        <td><button onclick="deletePatient(${p.id})" class="btn-ghost" style="color:#f87171">Excluir</button></td></tr>`;
-      });
-      html += '</tbody></table>';
-      el('#patients-area').innerHTML = html;
-    }
+                const res = await fetch(API_BASE + '/auth/login', {
+                    method: 'POST',
+                    body
+                });
+                if (!res.ok) {
+                    el('#login-msg').textContent = 'Falha no login. Verifique as credenciais.';
+                    return;
+                }
 
-    window.deletePatient = async (id) => {
-        if(!confirm('Remover paciente?')) return;
-        await fetch(API_BASE + '/patients/' + id, { method: 'DELETE', headers: authHeaders() });
-        loadPatients();
-    };
+                const data = await res.json();
+                localStorage.setItem('clinic_token', data.access_token);
 
-    function renderPatientForm() {
-      return `<h2>Novo Paciente</h2>
-      <div class="grid">
-        <div><label>Nome</label><input id="p-name"></div>
-        <div><label>CPF</label><input id="p-cpf"></div>
-        <div><label>Email</label><input id="p-email"></div>
-        <div><label>Telefone</label><input id="p-phone"></div>
-        <div><label>Nascimento</label><input id="p-birth" type="date"></div>
-      </div>
-      <div style="margin-top:16px;display:flex;gap:8px"><button id="save-patient">Salvar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
-    }
+                // Decodifica o payload do JWT para obter o email do usuário
+                const payload = JSON.parse(atob(data.access_token.split('.')[1]));
+                localStorage.setItem('clinic_user', JSON.stringify({
+                    email: payload.sub
+                }));
 
-    // --- Procedures ---
-    el('#btn-new-procedure').addEventListener('click', () => openModal(renderProcedureForm()));
-    async function loadProcedures() {
-      const res = await fetch(API_BASE + '/procedures', { headers: authHeaders() });
-      if (!res.ok) return;
-      const items = await res.json();
-      let html = `<table><thead><tr><th>ID</th><th>Nome</th><th>Plano (R$)</th><th>Particular (R$)</th></tr></thead><tbody>`;
-      items.forEach(p => {
-        html += `<tr><td>${p.id}</td><td>${escapeHtml(p.name)}</td><td>${p.price_plan}</td><td>${p.price_private}</td></tr>`;
-      });
-      html += '</tbody></table>';
-      el('#procedures-area').innerHTML = html;
-    }
+                el('#login-msg').textContent = '';
+                updateAuthUI();
+                showView('dashboard');
+            } catch (err) {
+                console.error(err);
+                el('#login-msg').textContent = 'Erro de conexão';
+            }
+        }
 
-    function renderProcedureForm() {
-      return `<h2>Novo Procedimento</h2>
-      <div class="grid">
-        <div><label>Nome</label><input id="pr-name"></div>
-        <div><label>Descrição</label><input id="pr-desc"></div>
-        <div><label>Preço Plano</label><input id="pr-plan" type="number" step="0.01"></div>
-        <div><label>Preço Particular</label><input id="pr-priv" type="number" step="0.01"></div>
-      </div>
-      <div style="margin-top:16px;display:flex;gap:8px"><button id="save-procedure">Salvar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
-    }
+        // --- Dashboard ---
+        async function loadDashboard() {
+            try {
+                const [u, p, pr, a] = await Promise.all([
+                    fetch(API_BASE + '/users', {
+                        headers: authHeaders()
+                    }).then(r => r.ok ? r.json() : []),
+                    fetch(API_BASE + '/patients', {
+                        headers: authHeaders()
+                    }).then(r => r.ok ? r.json() : []),
+                    fetch(API_BASE + '/procedures', {
+                        headers: authHeaders()
+                    }).then(r => r.ok ? r.json() : []),
+                    fetch(API_BASE + '/attendances', {
+                        headers: authHeaders()
+                    }).then(r => r.ok ? r.json() : [])
+                ]);
+                el('#stat-users').textContent = u.length;
+                el('#stat-patients').textContent = p.length;
+                el('#stat-procedures').textContent = pr.length;
+                el('#stat-attendances').textContent = a.length;
 
-    // --- Attendances ---
-    el('#btn-new-attendance').addEventListener('click', () => openModal(renderAttendanceForm()));
-    async function loadAttendances() {
-      const res = await fetch(API_BASE + '/attendances', { headers: authHeaders() });
-      if (!res.ok) return;
-      const items = await res.json();
-      let html = `<table><thead><tr><th>ID</th><th>Data</th><th>Paciente (ID)</th><th>Valor</th><th>Tipo</th></tr></thead><tbody>`;
-      items.forEach(a => {
-        html += `<tr><td>${a.id}</td><td>${new Date(a.datetime).toLocaleString()}</td><td>${a.patient_id}</td><td>R$ ${a.total_value.toFixed(2)}</td><td>${a.type}</td></tr>`;
-      });
-      html += '</tbody></table>';
-      el('#attendances-area').innerHTML = html;
-    }
+                const tb = el('#latest-attendances');
+                tb.innerHTML = '';
+                a.slice(0, 5).forEach(it => {
+                    tb.innerHTML += `<tr><td>${it.id}</td><td>${it.patient_id}</td><td>${it.user_id}</td><td>R$ ${it.total_value.toFixed(2)}</td></tr>`;
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
 
-    function renderAttendanceForm() {
-      return `<h2>Registrar Atendimento</h2>
-      <div class="grid">
-        <div><label>Data/Hora</label><input id="a-date" type="datetime-local"></div>
-        <div><label>ID Paciente</label><input id="a-pat" type="number"></div>
-        <div><label>IDs Procedimentos (ex: 1,2)</label><input id="a-procs"></div>
-        <div><label>Tipo</label><select id="a-type"><option value="plan">Plano</option><option value="private">Particular</option></select></div>
-        <div><label>Nº Carteira (opcional)</label><input id="a-plan-num"></div>
-      </div>
-      <div style="margin-top:16px;display:flex;gap:8px"><button id="save-attendance">Registrar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
-    }
+        // --- Users ---
+        el('#btn-new-user').addEventListener('click', () => openModal(renderUserForm()));
+        async function loadUsers() {
+            const res = await fetch(API_BASE + '/users', {
+                headers: authHeaders()
+            });
+            if (!res.ok) return;
+            const items = await res.json();
+            let html = `<table><thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th></tr></thead><tbody>`;
+            items.forEach(u => {
+                html += `<tr><td>${u.id}</td><td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.email)}</td><td>${u.type}</td>
+                <td><button onclick="deleteUser(${u.id})" class="btn-ghost" style="color:#f87171">Excluir</button></td></tr>`;
+            });
+            html += '</tbody></table>';
+            el('#users-area').innerHTML = html;
+        }
 
-    // --- Modals & Saving ---
-    function openModal(html) {
-      el('#modal-box').innerHTML = html;
-      el('#modals').style.display = 'flex';
-      
-      // Attach events dynamically
-      const saveUser = document.getElementById('save-user');
-      if(saveUser) saveUser.onclick = async () => {
-        const body = { 
-            email: el('#u-email').value, name: el('#u-name').value, 
-            password: el('#u-pass').value, type: el('#u-type').value 
+        window.deleteUser = async (id) => {
+            if (!confirm('Remover usuário?')) return;
+            await fetch(API_BASE + '/users/' + id, {
+                method: 'DELETE',
+                headers: authHeaders()
+            });
+            loadUsers();
         };
-        const res = await fetch(API_BASE + '/users', { method:'POST', headers:authHeaders(), body:JSON.stringify(body) });
-        if(res.ok) { closeModal(); loadUsers(); } else alert('Erro ao criar usuário');
-      };
 
-      const savePatient = document.getElementById('save-patient');
-      if(savePatient) savePatient.onclick = async () => {
-        const body = { 
-            name: el('#p-name').value, cpf: el('#p-cpf').value, 
-            email: el('#p-email').value, phone: el('#p-phone').value, 
-            birth_date: el('#p-birth').value,
-            address: { state:"", city:"", district:"", cep:"", street:"", number:"" }
+        function renderUserForm() {
+            return `<h2>Novo Usuário</h2>
+            <div class="grid">
+                <div><label>Email</label><input id="u-email" type="email"></div>
+                <div><label>Nome</label><input id="u-name"></div>
+                <div><label>Senha</label><input id="u-pass" type="password"></div>
+                <div><label>Tipo</label><select id="u-type"><option value="default">Padrão</option><option value="admin">Admin</option></select></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px"><button id="save-user">Salvar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
+        }
+
+        // --- Patients ---
+        el('#btn-new-patient').addEventListener('click', () => openModal(renderPatientForm()));
+
+        async function loadPatients() {
+            const res = await fetch(API_BASE + '/patients', {
+                headers: authHeaders()
+            });
+            if (!res.ok) {
+                el('#patients-area').innerHTML = '<p class="muted">Erro ao carregar pacientes.</p>';
+                return;
+            }
+            const items = await res.json();
+            let html = `<table><thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Email</th><th>Ações</th></tr></thead><tbody>`;
+            items.forEach(p => {
+                html += `<tr>
+                <td>${p.id}</td>
+                <td>${escapeHtml(p.name)}</td>
+                <td>${p.cpf}</td>
+                <td>${p.email}</td>
+                <td>
+                    <i class="fas fa-pencil-alt action-icon action-edit" title="Editar" onclick="editPatient(${p.id})"></i>
+                    <i class="fas fa-trash-alt action-icon action-delete" title="Excluir" onclick="deletePatient(${p.id})"></i>
+                </td>
+            </tr>`;
+            });
+            html += '</tbody></table>';
+            el('#patients-area').innerHTML = html;
+        }
+
+        // 🚨 NOVO: Função para buscar e abrir o modal para edição
+        window.editPatient = async (id) => {
+            const res = await fetch(API_BASE + '/patients/' + id, {
+                headers: authHeaders()
+            });
+            if (!res.ok) {
+                alert('Erro ao buscar dados do paciente.');
+                return;
+            }
+            const patientData = await res.json();
+
+            // Abre o modal com o formulário de edição
+            openModal(renderPatientForm(patientData.id, 'Editar Paciente'));
+
+            // Preenche os campos do formulário
+            el('#p-name').value = patientData.name;
+            el('#p-cpf').value = patientData.cpf;
+            el('#p-email').value = patientData.email;
+            el('#p-phone').value = patientData.phone;
+
+            // O campo type="date" no HTML precisa de YYYY-MM-DD
+            if (patientData.birth_date) {
+                el('#p-birth').value = patientData.birth_date;
+            }
+
+            // Define o ID no botão Salvar para a lógica de PUT
+            el('#save-patient').setAttribute('data-id', patientData.id);
+        }
+
+
+        window.deletePatient = async (id) => {
+            if (!confirm('Remover paciente?')) return;
+            await fetch(API_BASE + '/patients/' + id, {
+                method: 'DELETE',
+                headers: authHeaders()
+            });
+            loadPatients();
         };
-        const res = await fetch(API_BASE + '/patients', { method:'POST', headers:authHeaders(), body:JSON.stringify(body) });
-        if(res.ok) { closeModal(); loadPatients(); } else alert('Erro ao criar paciente');
-      };
 
-      const saveProc = document.getElementById('save-procedure');
-      if(saveProc) saveProc.onclick = async () => {
-        const body = { 
-            name: el('#pr-name').value, description: el('#pr-desc').value, 
-            price_plan: parseFloat(el('#pr-plan').value), price_private: parseFloat(el('#pr-priv').value)
+        function renderPatientForm(id = '', title = 'Novo Paciente') {
+            // Inclui o atributo data-id no h2 para rastrear o modo de edição/criação
+            return `<h2 data-id="${id}">${title}</h2>
+            <div class="grid">
+                <div><label>Nome</label><input id="p-name"></div>
+                <div><label>CPF</label><input id="p-cpf"></div>
+                <div><label>Email</label><input id="p-email"></div>
+                <div><label>Telefone</label><input id="p-phone"></div>
+                <div><label>Nascimento</label><input id="p-birth" type="date"></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px"><button id="save-patient" data-id="${id}">Salvar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
+        }
+
+        // --- Procedures ---
+        el('#btn-new-procedure').addEventListener('click', () => openModal(renderProcedureForm()));
+        async function loadProcedures() {
+            const res = await fetch(API_BASE + '/procedures', {
+                headers: authHeaders()
+            });
+            if (!res.ok) return;
+            const items = await res.json();
+            let html = `<table><thead><tr><th>ID</th><th>Nome</th><th>Plano (R$)</th><th>Particular (R$)</th></tr></thead><tbody>`;
+            items.forEach(p => {
+                html += `<tr><td>${p.id}</td><td>${escapeHtml(p.name)}</td><td>${p.price_plan}</td><td>${p.price_private}</td></tr>`;
+            });
+            html += '</tbody></table>';
+            el('#procedures-area').innerHTML = html;
+        }
+
+        function renderProcedureForm() {
+            return `<h2>Novo Procedimento</h2>
+            <div class="grid">
+                <div><label>Nome</label><input id="pr-name"></div>
+                <div><label>Descrição</label><input id="pr-desc"></div>
+                <div><label>Preço Plano</label><input id="pr-plan" type="number" step="0.01"></div>
+                <div><label>Preço Particular</label><input id="pr-priv" type="number" step="0.01"></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px"><button id="save-procedure">Salvar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
+        }
+
+        // --- Attendances ---
+        el('#btn-new-attendance').addEventListener('click', () => openModal(renderAttendanceForm()));
+        async function loadAttendances() {
+            const res = await fetch(API_BASE + '/attendances', {
+                headers: authHeaders()
+            });
+            if (!res.ok) return;
+            const items = await res.json();
+            let html = `<table><thead><tr><th>ID</th><th>Data</th><th>Paciente (ID)</th><th>Valor</th><th>Tipo</th></tr></thead><tbody>`;
+            items.forEach(a => {
+                html += `<tr><td>${a.id}</td><td>${new Date(a.datetime).toLocaleString()}</td><td>${a.patient_id}</td><td>R$ ${a.total_value.toFixed(2)}</td><td>${a.type}</td></tr>`;
+            });
+            html += '</tbody></table>';
+            el('#attendances-area').innerHTML = html;
+        }
+
+        function renderAttendanceForm() {
+            return `<h2>Registrar Atendimento</h2>
+            <div class="grid">
+                <div><label>Data/Hora</label><input id="a-date" type="datetime-local"></div>
+                <div><label>ID Paciente</label><input id="a-pat" type="number"></div>
+                <div><label>IDs Procedimentos (ex: 1,2)</label><input id="a-procs"></div>
+                <div><label>Tipo</label><select id="a-type"><option value="plan">Plano</option><option value="private">Particular</option></select></div>
+                <div><label>Nº Carteira (opcional)</label><input id="a-plan-num"></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px"><button id="save-attendance">Registrar</button><button class="btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
+        }
+
+        // --- Modals & Saving ---
+        function openModal(html) {
+            el('#modal-box').innerHTML = html;
+            el('#modals').style.display = 'flex';
+
+            // Attach events dynamically
+            const saveUser = document.getElementById('save-user');
+            if (saveUser) saveUser.onclick = async () => {
+                const body = {
+                    email: el('#u-email').value,
+                    name: el('#u-name').value,
+                    password: el('#u-pass').value,
+                    type: el('#u-type').value
+                };
+                const res = await fetch(API_BASE + '/users', {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(body)
+                });
+                if (res.ok) {
+                    closeModal();
+                    loadUsers();
+                } else alert('Erro ao criar usuário');
+            };
+
+            const savePatient = document.getElementById('save-patient');
+            if (savePatient) savePatient.onclick = async () => {
+                const patientId = savePatient.getAttribute('data-id');
+                const isEditing = !!patientId;
+
+                const body = {
+                    name: el('#p-name').value,
+                    cpf: el('#p-cpf').value,
+                    email: el('#p-email').value,
+                    phone: el('#p-phone').value,
+                    birth_date: el('#p-birth').value,
+                    // Endereço omitido para simplificar
+                };
+
+                const method = isEditing ? 'PUT' : 'POST';
+                const url = isEditing ? API_BASE + '/patients/' + patientId : API_BASE + '/patients';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: authHeaders(),
+                    body: JSON.stringify(body)
+                });
+                if (res.ok) {
+                    closeModal();
+                    loadPatients();
+                    alert(`Paciente ${isEditing ? 'atualizado' : 'criado'} com sucesso!`);
+                } else {
+                    const t = await res.text();
+                    alert(`Erro ao ${isEditing ? 'atualizar' : 'criar'} paciente: ` + JSON.parse(t).detail);
+                }
+            };
+
+            const saveProc = document.getElementById('save-procedure');
+            if (saveProc) saveProc.onclick = async () => {
+                const body = {
+                    name: el('#pr-name').value,
+                    description: el('#pr-desc').value,
+                    price_plan: parseFloat(el('#pr-plan').value),
+                    price_private: parseFloat(el('#pr-priv').value)
+                };
+                const res = await fetch(API_BASE + '/procedures', {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(body)
+                });
+                if (res.ok) {
+                    closeModal();
+                    loadProcedures();
+                } else alert('Erro ao criar procedimento');
+            };
+
+            const saveAtt = document.getElementById('save-attendance');
+            if (saveAtt) saveAtt.onclick = async () => {
+                const procs = el('#a-procs').value.split(',').map(x => parseInt(x.trim())).filter(n => !isNaN(n));
+                const body = {
+                    datetime: new Date(el('#a-date').value).toISOString(),
+                    patient_id: parseInt(el('#a-pat').value),
+                    procedure_ids: procs,
+                    type: el('#a-type').value,
+                    plan_number: el('#a-plan-num').value
+                };
+                const res = await fetch(API_BASE + '/attendances', {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(body)
+                });
+                if (res.ok) {
+                    closeModal();
+                    loadAttendances();
+                } else {
+                    const t = await res.text();
+                    alert('Erro: ' + JSON.parse(t).detail);
+                }
+            };
+        }
+
+        window.closeModal = () => {
+            el('#modals').style.display = 'none';
         };
-        const res = await fetch(API_BASE + '/procedures', { method:'POST', headers:authHeaders(), body:JSON.stringify(body) });
-        if(res.ok) { closeModal(); loadProcedures(); } else alert('Erro ao criar procedimento');
-      };
 
-      const saveAtt = document.getElementById('save-attendance');
-      if(saveAtt) saveAtt.onclick = async () => {
-        const procs = el('#a-procs').value.split(',').map(x => parseInt(x.trim())).filter(n => !isNaN(n));
-        const body = { 
-            datetime: new Date(el('#a-date').value).toISOString(), 
-            patient_id: parseInt(el('#a-pat').value), 
-            procedure_ids: procs, 
-            type: el('#a-type').value, 
-            plan_number: el('#a-plan-num').value 
-        };
-        const res = await fetch(API_BASE + '/attendances', { method:'POST', headers:authHeaders(), body:JSON.stringify(body) });
-        if(res.ok) { closeModal(); loadAttendances(); } 
-        else { const t=await res.text(); alert('Erro: ' + JSON.parse(t).detail); }
-      };
-    }
-
-    window.closeModal = () => { el('#modals').style.display = 'none'; };
-    
-    // Boot
-    updateAuthUI();
-    const token = localStorage.getItem('clinic_token');
-    if (token) showView('dashboard');
-
-  </script>
+        // Boot
+        updateAuthUI();
+        const token = localStorage.getItem('clinic_token');
+        if (token) showView('dashboard');
+    </script>
 </body>
 </html>
